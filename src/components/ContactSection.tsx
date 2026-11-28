@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Send, Github, Linkedin } from "lucide-react";
+import { Mail, MapPin, Send, Github, Linkedin, Phone } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -15,9 +15,14 @@ export const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    );
+    window.location.href = `mailto:swastikthanekar123@gmail.com?subject=${subject}&body=${body}`;
     toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon!",
+      title: "Opening your email app",
+      description: "Send the prepared email to complete your message.",
     });
     setFormData({ name: "", email: "", message: "" });
   };
@@ -25,15 +30,16 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="section-padding bg-background">
       <div className="section-container">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-accent font-medium text-sm uppercase tracking-wider">
-            Get In Touch
+        <div className="mb-12 max-w-2xl">
+          <span className="section-eyebrow">
+            <span className="h-px w-7 bg-accent" />
+            Say hello
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
-            Let's Work Together
+          <h2 className="mt-4 mb-4 font-display text-3xl font-semibold tracking-tight text-foreground md:text-5xl">
+            Have an idea? Let’s talk.
           </h2>
-          <p className="text-muted-foreground">
-            Have a project in mind or just want to chat? Feel free to reach out!
+          <p className="max-w-xl leading-7 text-muted-foreground">
+            Open to internships, collaborations, and conversations about thoughtful technology.
           </p>
         </div>
 
@@ -58,10 +64,10 @@ export const ContactSection = () => {
                 <div>
                   <div className="text-sm text-muted-foreground">Email</div>
                   <a
-                    href="mailto:swastik@example.com"
+                    href="mailto:swastikthanekar123@gmail.com"
                     className="text-foreground hover:text-accent transition-colors"
                   >
-                    swastik@example.com
+                    swastikthanekar123@gmail.com
                   </a>
                 </div>
               </div>
@@ -72,7 +78,22 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Location</div>
-                  <span className="text-foreground">India</span>
+                  <span className="text-foreground">Thane, Maharashtra, India</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <Phone className="text-accent" size={20} />
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">Phone</div>
+                  <a
+                    href="tel:+918419935668"
+                    className="text-foreground hover:text-accent transition-colors"
+                  >
+                    +91 84199 35668
+                  </a>
                 </div>
               </div>
             </div>
@@ -83,18 +104,20 @@ export const ContactSection = () => {
               </div>
               <div className="flex gap-3">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/SwastikThanekar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-all duration-300 text-muted-foreground"
+                  aria-label="Visit Swastik's GitHub profile"
                 >
                   <Github size={20} />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://linkedin.com/in/swastik-thanekar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-all duration-300 text-muted-foreground"
+                  aria-label="Visit Swastik's LinkedIn profile"
                 >
                   <Linkedin size={20} />
                 </a>
@@ -103,7 +126,7 @@ export const ContactSection = () => {
           </div>
 
           {/* Contact Form */}
-          <div className="glass-card p-8">
+          <div className="glass-card relative overflow-hidden p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label

@@ -1,27 +1,27 @@
 const skillCategories = [
   {
     title: "Programming Languages",
-    skills: ["C", "C++", "Python", "Java", "SQL"],
+    skills: ["Python", "Java", "C", "C++", "SQL", "JavaScript"],
   },
   {
-    title: "Web Development",
-    skills: ["HTML", "CSS", "React", "TypeScript"],
+    title: "Machine Learning",
+    skills: ["Scikit-learn", "Feature Engineering", "Model Evaluation", "Pandas", "NumPy"],
   },
   {
-    title: "Tools & IDEs",
-    skills: ["VS Code", "Keil", "Proteus", "Git"],
+    title: "AI & Generative AI",
+    skills: ["RAG", "Embeddings", "Semantic Search", "Prompt Engineering", "Google Gemini"],
   },
   {
     title: "Databases",
-    skills: ["PostgreSQL", "MySQL"],
+    skills: ["PostgreSQL", "MySQL", "SQLite"],
   },
   {
-    title: "Core Concepts",
-    skills: ["OOP", "DBMS", "Data Structures", "Algorithms"],
+    title: "Development Tools",
+    skills: ["Git", "GitHub", "VS Code", "FastAPI", "Node.js", "Google Cloud"],
   },
   {
-    title: "Systems & Networks",
-    skills: ["Computer Networks", "Microcontrollers", "8051", "Embedded Systems"],
+    title: "Computer Vision",
+    skills: ["Deep Learning", "Rasterio", "Image Processing", "Model Evaluation"],
   },
 ];
 
@@ -29,15 +29,16 @@ export const SkillsSection = () => {
   return (
     <section id="skills" className="section-padding bg-muted/30">
       <div className="section-container">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-accent font-medium text-sm uppercase tracking-wider">
-            Technical Skills
+        <div className="mb-12 max-w-2xl">
+          <span className="section-eyebrow">
+            <span className="h-px w-7 bg-accent" />
+            The toolkit
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
-            Technologies I Work With
+          <h2 className="mt-4 mb-4 font-display text-3xl font-semibold tracking-tight text-foreground md:text-5xl">
+            Tools for turning ideas into reality
           </h2>
-          <p className="text-muted-foreground">
-            A diverse skill set spanning programming, web development, systems, and databases
+          <p className="max-w-xl leading-7 text-muted-foreground">
+            A growing toolkit across machine learning, generative AI, computer vision, and software development.
           </p>
         </div>
 
@@ -45,11 +46,11 @@ export const SkillsSection = () => {
           {skillCategories.map((category, index) => (
             <div
               key={category.title}
-              className="glass-card p-6 hover-lift"
+              className="glass-card p-6 hover-lift group"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-accent" />
+                <span className="h-2 w-2 rounded-full bg-accent transition-transform group-hover:scale-125" />
                 {category.title}
               </h3>
               <div className="flex flex-wrap gap-2">

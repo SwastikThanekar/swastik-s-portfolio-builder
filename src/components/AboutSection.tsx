@@ -3,18 +3,18 @@ import { Code, Cpu, Users, Lightbulb } from "lucide-react";
 const highlights = [
   {
     icon: Code,
-    title: "Software Development",
-    description: "Building applications with Java, Python, and web technologies",
+    title: "Machine Learning",
+    description: "Building predictive models with Python, Scikit-learn, and data preprocessing",
   },
   {
     icon: Cpu,
-    title: "Systems & AI",
-    description: "Exploring microcontrollers, computer networks, and AI concepts",
+    title: "AI & Computer Vision",
+    description: "Working with deep learning, satellite imagery, image enhancement, and colorization",
   },
   {
     icon: Users,
     title: "IEEE Activities",
-    description: "Organizing tech events, workshops, and hackathons",
+    description: "Serving as Vice Chairperson and coordinating technical events and workshops",
   },
   {
     icon: Lightbulb,
@@ -30,34 +30,36 @@ export const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Text Content */}
           <div>
-            <span className="text-accent font-medium text-sm uppercase tracking-wider">
-              About Me
+            <span className="section-eyebrow">
+              <span className="h-px w-7 bg-accent" />
+              A little about me
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-6">
-              A passionate tech enthusiast with a drive to innovate
+            <h2 className="mt-4 mb-6 font-display text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">
+              Curious by nature.
+              <br />
+              <span className="text-accent">Builder by practice.</span>
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                I'm a Computer Engineering student with a deep interest in software development, 
-                artificial intelligence, and systems programming. My journey in tech has been 
-                shaped by hands-on experience with various projects and active participation 
-                in the technical community.
+                I'm an Electronics and Computer Science undergraduate with hands-on experience
+                in Machine Learning, Computer Vision, Generative AI, and Retrieval-Augmented
+                Generation. I enjoy turning data and AI concepts into practical applications.
               </p>
               <p>
-                As an IEEE member, I've had the opportunity to organize tech events, workshops, 
-                and hackathons, which has honed my leadership and communication skills. I believe 
-                in the power of collaboration and continuous learning.
+                As Vice Chairperson of the IEEE PCE Student Branch, I coordinate technical
+                events, workshops, and student initiatives. I am also Secretary of the
+                Rotaract Club of Thane East.
               </p>
               <p>
-                When I'm not coding, you'll find me exploring new technologies, participating 
-                in hackathons, or contributing to technical communities. I'm always eager to 
-                take on new challenges and grow as a developer.
+                My current work includes satellite image enhancement and colorization,
+                domain-specific RAG chatbots, and machine learning applications.
               </p>
             </div>
           </div>
 
           {/* Highlight Cards */}
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="relative grid gap-4 sm:grid-cols-2">
+            <div aria-hidden="true" className="absolute -inset-5 -z-10 rounded-[2rem] bg-gradient-to-br from-teal-100/70 via-transparent to-cyan-100/70 blur-2xl" />
             {highlights.map((item, index) => (
               <div
                 key={item.title}

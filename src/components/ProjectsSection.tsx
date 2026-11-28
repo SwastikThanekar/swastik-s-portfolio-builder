@@ -1,46 +1,50 @@
-import { ExternalLink, Github, MessageSquare, Package, Vote, Layout, Cpu } from "lucide-react";
-import { Button } from "./ui/button";
+import { Github, MessageSquare, Database, Trophy, Satellite, Bot } from "lucide-react";
 
 const projects = [
   {
-    title: "Chatbot Museum Ticket Booking",
+    title: "Infrared Image Colorization & Enhancement",
     description:
-      "An intelligent chatbot system for museum ticket booking with natural language processing capabilities for seamless user interaction.",
-    tech: ["Python", "NLP", "Flask", "SQLite"],
+      "AI pipeline for enhancing and colorizing Landsat 9 infrared and thermal satellite imagery using deep-learning architectures.",
+    tech: ["Python", "Deep Learning", "Computer Vision", "Rasterio"],
+    icon: Satellite,
+    featured: true,
+    visual: "from-cyan-300/25 via-teal-400/10 to-slate-950",
+  },
+  {
+    title: "College RAG Chatbot",
+    description:
+      "Domain-specific retrieval chatbot grounded in college documents, with semantic search and context-aware response generation.",
+    tech: ["Python", "RAG", "Embeddings", "FastAPI"],
+    icon: Bot,
+    featured: true,
+    visual: "from-violet-300/20 via-indigo-400/10 to-slate-950",
+  },
+  {
+    title: "T20 Cricket Match Predictor",
+    description:
+      "Machine learning system that predicts T20 match outcomes using data cleaning, EDA, feature engineering, and supervised models.",
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn"],
+    icon: Trophy,
+    featured: false,
+    visual: "from-amber-300/20 via-orange-400/10 to-slate-950",
+  },
+  {
+    title: "Muses – Museum Ticketing Chatbot",
+    description:
+      "Chatbot-based museum ticketing platform for visitor interactions, reservations, multilingual support, and crowd analytics.",
+    tech: ["Python", "HTML", "CSS", "Database"],
     icon: MessageSquare,
-    featured: true,
-  },
-  {
-    title: "Java Inventory Management System",
-    description:
-      "A comprehensive inventory management solution with real-time stock tracking, reporting, and user management features.",
-    tech: ["Java", "JDBC", "MySQL", "Swing"],
-    icon: Package,
-    featured: true,
-  },
-  {
-    title: "Online Voting System",
-    description:
-      "A secure web-based voting platform with user authentication, vote casting, and real-time result tabulation.",
-    tech: ["Java", "PostgreSQL", "HTML", "CSS"],
-    icon: Vote,
     featured: false,
+    visual: "from-rose-300/20 via-pink-400/10 to-slate-950",
   },
   {
-    title: "JavaFX Exam Seating System",
+    title: "EventEasePro – Event Platform",
     description:
-      "An automated exam seating arrangement system with conflict detection and optimized seat allocation algorithms.",
-    tech: ["JavaFX", "Java", "PostgreSQL"],
-    icon: Layout,
+      "College event discovery and management platform covering registration, attendance, feedback, certificates, and waitlists.",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "SQLite"],
+    icon: Database,
     featured: false,
-  },
-  {
-    title: "8051 Microcontroller Projects",
-    description:
-      "Hardware projects including keypad calculator and LCD interfacing using 8051 microcontroller with embedded C programming.",
-    tech: ["8051", "Embedded C", "Keil", "Proteus"],
-    icon: Cpu,
-    featured: false,
+    visual: "from-blue-300/20 via-sky-400/10 to-slate-950",
   },
 ];
 
@@ -48,17 +52,28 @@ export const ProjectsSection = () => {
   return (
     <section id="projects" className="section-padding bg-background">
       <div className="section-container">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-accent font-medium text-sm uppercase tracking-wider">
-            Portfolio
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <span className="section-eyebrow">
+              <span className="h-px w-7 bg-accent" />
+              Selected work
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
-            Featured Projects
+            <h2 className="mt-4 mb-3 font-display text-3xl font-semibold tracking-tight text-foreground md:text-5xl">
+              Ideas, meet implementation.
           </h2>
-          <p className="text-muted-foreground">
-            A collection of projects showcasing my skills in software development,
-            databases, and embedded systems
+            <p className="max-w-xl leading-7 text-muted-foreground">
+              A few projects where I’ve explored AI, data, and tools that make everyday experiences better.
           </p>
+          </div>
+          <a
+            href="https://github.com/SwastikThanekar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+          >
+            More on GitHub
+            <Github size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -69,40 +84,43 @@ export const ProjectsSection = () => {
                 project.featured ? "md:col-span-1" : ""
               }`}
             >
-              {/* Project Header */}
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
-                    <project.icon className="text-accent" size={24} />
+              <div className={`relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br ${project.visual}`}>
+                <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.12),transparent_58%)]" />
+                <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-slate-950/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur">
+                  {project.featured ? "Featured project" : "Project"}
+                </span>
+                <project.icon
+                  aria-hidden="true"
+                  className="relative text-white/80 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
+                  size={68}
+                  strokeWidth={1.1}
+                />
+                <span className="absolute bottom-4 right-5 font-display text-5xl font-semibold tracking-tighter text-white/15">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="p-6 md:p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-accent md:text-2xl">
+                      {project.title}
+                    </h3>
                   </div>
-                  <div className="flex gap-2">
-                    <a
-                      href="#"
-                      className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                    >
-                      <Github size={18} />
-                    </a>
-                    <a
-                      href="#"
-                      className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                    >
-                      <ExternalLink size={18} />
-                    </a>
-                  </div>
+                  <span className="mt-1 shrink-0 rounded-full bg-secondary p-2 text-muted-foreground">
+                    <project.icon size={16} />
+                  </span>
                 </div>
 
-                <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                <p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 border-t border-border/70 pt-4">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-1 text-xs font-medium rounded bg-secondary text-secondary-foreground"
+                      className="rounded-full bg-secondary/80 px-3 py-1.5 text-xs font-medium text-secondary-foreground"
                     >
                       {tech}
                     </span>
@@ -113,14 +131,6 @@ export const ProjectsSection = () => {
           ))}
         </div>
 
-        <div className="text-center mt-10">
-          <Button variant="outline" size="lg" asChild>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-              <Github className="mr-2" size={18} />
-              View All on GitHub
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   );
