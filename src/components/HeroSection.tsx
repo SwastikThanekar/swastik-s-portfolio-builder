@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight, BrainCircuit, Github, Linkedin, Mail, Sparkles
 import { Button } from "./ui/button";
 
 const focusAreas = ["Machine Learning", "Computer Vision", "Generative AI"];
+const resumeUrl = `${import.meta.env.BASE_URL}Resume_Swastik_Thanekar.pdf`;
 
 export const HeroSection = () => {
   return (
@@ -53,7 +54,7 @@ export const HeroSection = () => {
               className="rounded-full border-white/20 bg-white/[0.04] px-6 text-white hover:bg-white/10 hover:text-white"
               asChild
             >
-              <a href="/Resume_Swastik_Thanekar.pdf" target="_blank" rel="noopener noreferrer">
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
                 View resume
               </a>
             </Button>

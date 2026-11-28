@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#081321"/>
+      <stop offset="1" stop-color="#0A2029"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="140" y1="170" x2="720" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#A5F3FC"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#94A3B8" stroke-opacity=".09"/>
+    </pattern>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 300 -370 0 950 180)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#grid)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#glow)"/>
+  <rect x="72" y="72" width="9" height="68" rx="4.5" fill="#5EEAD4"/>
+  <text x="112" y="122" fill="#99F6E4" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">AI / ML ENGINEER</text>
+  <text x="72" y="280" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Swastik Thanekar</text>
+  <text x="76" y="355" fill="url(#accent)" font-family="Arial,sans-serif" font-size="39" font-weight="700">Building things that think.</text>
+  <text x="78" y="430" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="26">Machine Learning  ·  Computer Vision  ·  Generative AI</text>
+  <path d="M78 518H1122" stroke="#FFFFFF" stroke-opacity=".15"/>
+  <text x="78" y="566" fill="#94A3B8" font-family="Arial,sans-serif" font-size="20">Portfolio · Projects · Community</text>
+  <circle cx="1070" cy="104" r="10" fill="#5EEAD4"/>
+</svg>
